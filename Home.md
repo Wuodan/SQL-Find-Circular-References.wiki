@@ -24,10 +24,6 @@ These are the ones that we want to detect!
 Here's another example:
 ![Example Detail Household](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_household_detail.png)
 
-# Find multi-table circular-references
-So the question is: can we find such circular references by script?
-Let's try ..
-
 ## Characteristics of circular references
 What identifies such circular references?
 ### Primary key referenced more then once
@@ -35,4 +31,10 @@ One element of such circles is a table, whose primary key is referenced by more 
 ### Foreign key to more then one table
 On the other side of the circle is a table with FK references to more then one table.
 ### Several chains of FK-PK relations between those 2 tables
+These 2 tables are by more then one path
+
+# Find multi-table circular-references
+So the question is: can we find such circular references by script?
+Let's try ..
+
 
