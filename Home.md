@@ -6,17 +6,18 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 * ProjectAssignment -> ProjectTeam -> Project
 
 ## Quick steps
+### For MS SQL server:
 1. Run the script [SQL-Find-Circular-References/src/main/sql/findCircularReferences.sql](findCircularReferences.sql) 
-2. You should get a list of circular references like this:
-
+1. You should get a list of circular references like this:
 source | target | path
 --- | --- | ---
 dbo.Project | dbo.ProjectAssignment | dbo.Project>dbo.ProjectTeam>dbo.ProjectAssignment
 dbo.Project | dbo.ProjectAssignment | dbo.Project>dbo.Task>dbo.ProjectAssignment
-
-
-I'm facing a database with circular references and was wondering if I could detect them by script.
-The presented solution is for MS SQL Server, but I think it can be adapted easily for other RDBMS as long as they support recursive CTE.
+### Other RDBMS
+1. Modify part 1 in the script. Write a query which lists all PK-FK relations in your DB.
+1. Change the few SQL Server specific things like datatypes
+1. Run your script
+1. Send me a pull-request!!! :-)
 
 # Circular references
 ## Types of Circular References
@@ -45,15 +46,37 @@ On the other side of the circle is a table with FK references to more then one t
 ### Several chains of PK-FK relations between those 2 tables
 There is more then one path from the first to the second table.
 
-# Find multi-table circular-references
+# Code explained
 So the question is: can we find such circular references by script?
 Let's try ..
 
-## Approach explained
+## Code steps
 1. List all PK-FK relations
 1. Find PKs that are referenced more then once (reduces workload for next step)
 1. Find all possible paths from those PK tables to any other table (using recursive CTE)
 1. Identify problematic circles
-1. Display result nicely :)
+1. Display result nicely as paths
 
+## Part 1: List all PK-FK relations
+For SQL Server:
+`select		distinct
+			PK.TABLE_SCHEMA PK_schema,
+			PK.TABLE_NAME PK_table,
+			FK.TABLE_SCHEMA FK_schema,
+			FK.TABLE_NAME FK_table
+from		INFORMATION_SCHEMA.TABLE_CONSTRAINTS PK
+			inner join
+			INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS C
+			on C.UNIQUE_CONSTRAINT_NAME = PK.CONSTRAINT_NAME
+			inner join
+			INFORMATION_SCHEMA.TABLE_CONSTRAINTS FK
+			on C.CONSTRAINT_NAME = FK.CONSTRAINT_NAME
+where		PK.CONSTRAINT_TYPE = 'PRIMARY KEY'
+			and
+			-- ignore self-references
+			not (
+				PK.TABLE_SCHEMA = FK.TABLE_SCHEMA
+				and
+				PK.TABLE_NAME = FK.TABLE_NAME
+			)`
 
