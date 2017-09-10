@@ -19,7 +19,7 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 ## Further reading
 * [Code explained](#code-explained): Step by step through the query
 * [Circular references](#circular-references): What are they? Why does this work?
-
+* [Test Data](#test-data): A sample database with circular references
 
 # Circular references
 ## Types of Circular References
@@ -183,5 +183,9 @@ For the recursion
 select      [columns],
             relation.path + ' > ' + fk_pk_child.FK_schema + '.' + fk_pk_child.FK_table path
 ```
+
+# Test Data
+You can create a test-database with some circular references using the scripts in [src/test/sql](https://github.com/Wuodan/SQL-Find-Circular-References/tree/master/src/test/sql).
+
 
 That's it. Please let me know about bugs or your version!
