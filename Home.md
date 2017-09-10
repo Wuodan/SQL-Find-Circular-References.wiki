@@ -57,7 +57,9 @@ Let's try ..
 ## Part 1: List all PK-FK relations
 Query all PK-FK relations to get a result like this:
 ![List of PK-FK](https://github.com/Wuodan/SQL-Find-Circular-References/blob/master/doc/img/listPK-FK.png)
+
 and store it in a temp-table named #fk_pk.
+(Filter out self-references with source = target table)
 
 For SQL Server:
 ```
