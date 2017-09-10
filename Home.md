@@ -131,7 +131,7 @@ with relation(
                                 )
                 )
     
-    /* Part 3: Find all possible paths from those PK tables to any other table (using recursive CTE) */
+    /* Part 3: Find all possible paths from those PK tables to any other table */
     union all
 
     -- recursive
@@ -143,4 +143,41 @@ with relation(
                     and
                     relation.FK_table = fk_pk_child.PK_table
 )
+```
+## Part 4: Identify problematic circles
+From the relations in part 3, find those that have the same start- and end-points.
+````
+select      [columns]
+from        relation
+where        exists(
+                select      1
+                from        relation relation_exists
+                where       relation_exists.sourceSchema = relation.sourceSchema
+                            and
+                            relation_exists.sourceTable = relation.sourceTable
+                            and
+                            not (
+                                relation_exists.PK_schema = relation.PK_schema
+                                and
+                                relation_exists.PK_table = relation.PK_table
+                            )
+                            and
+                            relation_exists.FK_schema = relation.FK_schema
+                            and
+                            relation_exists.FK_table = relation.FK_table
+                                
+            )
+order by    [columns]
+````
+## Part 5: Display result nicely as paths
+The recursive CTE is going through all those paths, so we can construct the paths easily in the select clauses there.
+For Anchor:
+```
+select      [columns],
+            PK_schema + '.' + PK_table + ' > ' + FK_schema + '.' +  FK_table path
+```
+For the recursion
+```
+select      [columns],
+            relation.path + ' > ' + fk_pk_child.FK_schema + '.' + fk_pk_child.FK_table path
 ```
