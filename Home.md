@@ -8,18 +8,19 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 * ProjectAssignment -> Task -> Project
 * ProjectAssignment -> ProjectTeam -> Project
 
+## Types of Circular References
 There are 3 types of circular references that come to my mind:
 1. True circles, endless loop: A -> B -> C -> A
 1. Self-references, parent-child
 1. Multi-table circular-references
 
-## True circles, endless loop: A -> B -> C -> A
+### True circles, endless loop: A -> B -> C -> A
 Welcome to a chicken-egg situation and good luck entering data! These will be detected soon, so let's not worry about them.
 
-## Self-references, parent-child
+### Self-references, parent-child
 These are unproblematic. If parent=null marks root nodes, then just add a check-constraint to ensure that the parent-id is not the child-id itself.
 
-## Multi-table circular-references
+### Multi-table circular-references
 These are the ones that we want to detect!
 Here's another example:
 ![Example Detail Household](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_household_detail.png)
@@ -30,11 +31,18 @@ What identifies such circular references?
 One element of such circles is a table, whose primary key is referenced by more then one other table.
 ### Foreign key to more then one table
 On the other side of the circle is a table with FK references to more then one table.
-### Several chains of FK-PK relations between those 2 tables
+### Several chains of PK-FK relations between those 2 tables
 These 2 tables are by more then one path
 
 # Find multi-table circular-references
 So the question is: can we find such circular references by script?
 Let's try ..
+
+## Approach explained
+1. List all PK-FK relations
+1. Find PKs that are referenced more then once (reduces workload for next step)
+1. Find all possible paths from those PK tables to any other table (using recursive CTE)
+1. Identify problematic circles
+1. Display result nicely :)
 
 
