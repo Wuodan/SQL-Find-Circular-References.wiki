@@ -1,13 +1,19 @@
-I'm facing a database with circular references and was wondering if I could detect them by script.
-The presented solution is for MS SQL Server, but I think it can be adapted easily for other RDBMS as long as they support recursive CTE.
-
-# Circular references
+# Find circular references by SQL
 This is a circular reference:
 ![Circular Reference](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_project_detail.png)
 There are 2 paths from ProjectAssignment to Project, leading to potentially different results!
 * ProjectAssignment -> Task -> Project
 * ProjectAssignment -> ProjectTeam -> Project
 
+## Quick steps
+1. Run the script [SQL-Find-Circular-References/src/main/sql/findCircularReferences.sql](findCircularReferences.sql) 
+2. You should get a list of circular references like this:
+
+
+I'm facing a database with circular references and was wondering if I could detect them by script.
+The presented solution is for MS SQL Server, but I think it can be adapted easily for other RDBMS as long as they support recursive CTE.
+
+# Circular references
 ## Types of Circular References
 There are 3 types of circular references that come to my mind:
 1. True circles, endless loop: A -> B -> C -> A
