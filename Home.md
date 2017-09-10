@@ -59,8 +59,26 @@ Let's try ..
 
 ## Part 1: List all PK-FK relations
 For SQL Server:
-`
-test
-test
-`
+```
+select		distinct
+			PK.TABLE_SCHEMA PK_schema,
+			PK.TABLE_NAME PK_table,
+			FK.TABLE_SCHEMA FK_schema,
+			FK.TABLE_NAME FK_table
+from		INFORMATION_SCHEMA.TABLE_CONSTRAINTS PK
+			inner join
+			INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS C
+			on C.UNIQUE_CONSTRAINT_NAME = PK.CONSTRAINT_NAME
+			inner join
+			INFORMATION_SCHEMA.TABLE_CONSTRAINTS FK
+			on C.CONSTRAINT_NAME = FK.CONSTRAINT_NAME
+where		PK.CONSTRAINT_TYPE = 'PRIMARY KEY'
+			and
+			-- ignore self-references
+			not (
+				PK.TABLE_SCHEMA = FK.TABLE_SCHEMA
+				and
+				PK.TABLE_NAME = FK.TABLE_NAME
+			)
+```
 
