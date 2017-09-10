@@ -25,27 +25,29 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 ## Types of Circular References
 There are 3 types of circular references that come to my mind:
 1. True circles, endless loop: A -> B -> C -> A
-1. Self-references, parent-child
-1. Multi-table circular-references
 
-### True circles, endless loop: A -> B -> C -> A
 Welcome to a chicken-egg situation and good luck entering data! These will be detected soon, so let's not worry about them.
 
-### Self-references, parent-child
+2. Self-references, parent-child
+
 These are unproblematic. If parent=null marks root nodes, then just add a check-constraint to ensure that the parent-id is not the child-id itself.
 
-### Multi-table circular-references
+3. Multi-table circular-references
+
 These are the ones that we want to detect!
+
 Here's another example:
 ![Example Detail Household](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_household_detail.png)
 
 ## Characteristics of circular references
 What identifies such circular references?
-### Primary key referenced more then once
+* Primary key referenced more then once
+
 One element of such circles is a table, whose primary key is referenced by more then one other table.
-### Foreign key to more then one table
+* Foreign key to more then one table
+
 On the other side of the circle is a table with FK references to more then one table.
-### Several chains of PK-FK relations between those 2 tables
+* Several chains of PK-FK relations between those 2 tables
 There is more then one path from the first to the second table.
 
 # Code explained
@@ -61,6 +63,7 @@ Let's try ..
 
 ## Part 1: List all PK-FK relations
 Query all PK-FK relations to get a result like this:
+
 ![List of PK-FK](https://github.com/Wuodan/SQL-Find-Circular-References/blob/master/doc/img/listPK-FK.png)
 
 and store it in a temp-table named #fk_pk.
@@ -180,3 +183,5 @@ For the recursion
 select      [columns],
             relation.path + ' > ' + fk_pk_child.FK_schema + '.' + fk_pk_child.FK_table path
 ```
+
+That's it. Please let me know about bugs or your version!
