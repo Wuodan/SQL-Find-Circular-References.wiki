@@ -9,17 +9,19 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 * ProjectAssignment -> ProjectTeam -> Project
 
 There are 3 types of circular references that come to my mind:
-1. true circles, endless loop: A -> B -> C -> A
-1. self-references, parent-child
-1. other circular-references
+1. True circles, endless loop: A -> B -> C -> A
+1. Self-references, parent-child
+1. Multi-table circular-references
 
-## true circles, endless loop: A -> B -> C -> A
+## True circles, endless loop: A -> B -> C -> A
 Welcome to a chicken-egg situation and good luck entering data! These will be detected soon, so let's not worry about them.
 
-## self-references, parent-child
-These are unproblematic. Just add a check-constraint to ensure that the parent-id is not the child-id itself.
+## Self-references, parent-child
+These are unproblematic. If parent=null marks root nodes, then just add a check-constraint to ensure that the parent-id is not the child-id itself.
 
-## other circular-references
+## Multi-table circular-references
 These are the ones that we want to detect!
 Here's another example:
 ![Example Detail Household](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_household_detail.png)
+
+# Identify multi-table circular-references
