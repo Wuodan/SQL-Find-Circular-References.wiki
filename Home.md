@@ -18,7 +18,7 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 
 ## Further reading
 * [#code-explained](Code explained): Step by step through the query
-* [Circular References](#circular-references): What are they? Why does this work?
+* [#circular-references](Circular References): What are they? Why does this work?
 
 # Circular references
 ## Types of Circular References
