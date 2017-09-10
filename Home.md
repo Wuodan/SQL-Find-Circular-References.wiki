@@ -9,10 +9,10 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 1. Run the script [SQL-Find-Circular-References/src/main/sql/findCircularReferences.sql](findCircularReferences.sql) 
 2. You should get a list of circular references like this:
 
-sourceSchema | sourceTable | targetSchema | targetTable | path
---- | --- | --- | --- | ---
-dbo | Project | dbo | ProjectAssignment | dbo.Project -> dbo.ProjectTeam -> dbo.ProjectAssignment
-dbo | Project | dbo | ProjectAssignment | dbo.Project -> dbo.Task -> dbo.ProjectAssignment
+source | target | path
+--- | --- | ---
+dbo.Project | dbo.ProjectAssignment | dbo.Project>dbo.ProjectTeam>dbo.ProjectAssignment
+dbo.Project | dbo.ProjectAssignment | dbo.Project>dbo.Task>dbo.ProjectAssignment
 
 
 I'm facing a database with circular references and was wondering if I could detect them by script.
