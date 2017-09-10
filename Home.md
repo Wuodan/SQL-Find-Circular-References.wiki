@@ -30,9 +30,9 @@ Let's try ..
 
 ## Characteristics of circular references
 What identifies such circular references?
-* Primary key referenced more then once
+### Primary key referenced more then once
 One element of such circles is a table, whose primary key is referenced by more then one other table.
-* Foreign key to more then one table
+### Foreign key to more then one table
 On the other side of the circle is a table with FK references to more then one table.
-* Several chains of FK-PK relations between those 2 tables
+### Several chains of FK-PK relations between those 2 tables
 
