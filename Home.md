@@ -32,7 +32,7 @@ One element of such circles is a table, whose primary key is referenced by more 
 ### Foreign key to more then one table
 On the other side of the circle is a table with FK references to more then one table.
 ### Several chains of PK-FK relations between those 2 tables
-These 2 tables are by more then one path
+There is more then one path from the first to the second table.
 
 # Find multi-table circular-references
 So the question is: can we find such circular references by script?
