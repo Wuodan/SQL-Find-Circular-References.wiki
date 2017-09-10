@@ -84,19 +84,19 @@ where       PK.CONSTRAINT_TYPE = 'PRIMARY KEY'
 ## Part 2: Find PKs that are referenced more then once
 Straightforward:
 ```
-select		[columns]
+select      [columns]
 from        #fk_pk fk_pk
 where       exists(
-				select        1
-				from        #fk_pk fk_pk_exists
-				where        fk_pk_exists.PK_schema = fk_pk.PK_schema
-							and
-							fk_pk_exists.PK_table = fk_pk.PK_table
-							and
-							not (
-								fk_pk_exists.FK_schema = fk_pk.FK_schema
-								and
-								fk_pk_exists.FK_table = fk_pk.FK_table
-							)
-			)
+                select      1
+                from        #fk_pk fk_pk_exists
+                where       fk_pk_exists.PK_schema = fk_pk.PK_schema
+                            and
+                            fk_pk_exists.PK_table = fk_pk.PK_table
+                            and
+                            not (
+                                fk_pk_exists.FK_schema = fk_pk.FK_schema
+                                and
+                                fk_pk_exists.FK_table = fk_pk.FK_table
+                            )
+            )
 ```
