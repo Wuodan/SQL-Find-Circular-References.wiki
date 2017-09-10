@@ -105,15 +105,7 @@ where       exists(
 With part 2 as anchor a recursive CTE can track all paths leading away from the anchor tables.
 ```
 ;
-with relation(
-    sourceSchema,
-    sourceTable,
-    PK_schema,
-    PK_table,
-    FK_schema,
-    FK_table,
-    path
-) as (
+with relation( [columns] ) as (
     /* Part 2: anchor tables */
     select      [columns]
     from        #fk_pk fk_pk
