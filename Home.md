@@ -16,6 +16,10 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 1. Run your script
 1. Send me a pull-request!!! :-)
 
+## Further reading
+* [#code-explained](Code explained): Step by step through the query
+* [Circular References](#circular-references): What are they? Why does this work?
+
 # Circular references
 ## Types of Circular References
 There are 3 types of circular references that come to my mind:
