@@ -11,7 +11,7 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 1. You should get a list of circular references like this:
 ![Results for Project picture](https://github.com/Wuodan/SQL-Find-Circular-References/blob/master/doc/img/resultProject.png)
 ### Other RDBMS
-1. Modify part 1 in the script. Write a query which lists all PK-FK relations in your DB.
+1. Modify [Part 1](https://github.com/Wuodan/SQL-Find-Circular-References/wiki#part-1-list-all-pk-fk-relations) in the script. Write a query which lists all PK-FK relations in your DB.
 1. Change the few SQL Server specific things like datatypes
 1. Run your script
 1. Send me a pull-request!!! :-)
