@@ -22,4 +22,4 @@ These are unproblematic. Just add a check-constraint to ensure that the parent-i
 ## other circular-references
 These are the ones that we want to detect!
 Here's another example:
-
+![Example Detail Household](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_household_detail.png)
