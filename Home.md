@@ -9,7 +9,7 @@ There are 2 paths from ProjectAssignment to Project, leading to potentially diff
 ### For MS SQL server:
 1. Run the script [SQL-Find-Circular-References/src/main/sql/findCircularReferences.sql](findCircularReferences.sql) 
 1. You should get a list of circular references like this:
-![Results for Project picture](SQL-Find-Circular-References/doc/img/resultProject.png)
+![Results for Project picture](https://github.com/Wuodan/SQL-Find-Circular-References/blob/master/doc/img/resultProject.png)
 ### Other RDBMS
 1. Modify part 1 in the script. Write a query which lists all PK-FK relations in your DB.
 1. Change the few SQL Server specific things like datatypes
@@ -55,6 +55,8 @@ Let's try ..
 1. Display result nicely as paths
 
 ## Part 1: List all PK-FK relations
+Query all PK-FK relations to get a result like this:
+![List of PK-FK](https://github.com/Wuodan/SQL-Find-Circular-References/blob/master/doc/img/listPK-FK.png)
 For SQL Server:
 ```
 select      distinct
