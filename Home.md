@@ -16,7 +16,7 @@ These are unproblematic. Just add a check-constraint to ensure that the parent-i
 
 ### other circular-references
 These are the ones that we want to detect!
-
+![Circular Reference](https://github.com/Wuodan/sql_circular_references/blob/master/doc/img/circref_project.png)
 
 ![https://azure.microsoft.com/en-us/blog/finding-circular-foreign-key-references/](http://acom.azurecomcdn.net/80C57D/blogmedia/migratedblogimages/1777.clip_5F00_image0024_5F00_thumb_5F00_51EA51CF.png)
 
