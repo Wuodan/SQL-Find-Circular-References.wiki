@@ -57,6 +57,7 @@ Let's try ..
 ## Part 1: List all PK-FK relations
 Query all PK-FK relations to get a result like this:
 ![List of PK-FK](https://github.com/Wuodan/SQL-Find-Circular-References/blob/master/doc/img/listPK-FK.png)
+
 For SQL Server:
 ```
 select      distinct
@@ -80,4 +81,22 @@ where       PK.CONSTRAINT_TYPE = 'PRIMARY KEY'
                 PK.TABLE_NAME = FK.TABLE_NAME
             )
 ```
-
+## Part 2: Find PKs that are referenced more then once
+Straightforward:
+```
+select		[columns]
+from        #fk_pk fk_pk
+where       exists(
+				select        1
+				from        #fk_pk fk_pk_exists
+				where        fk_pk_exists.PK_schema = fk_pk.PK_schema
+							and
+							fk_pk_exists.PK_table = fk_pk.PK_table
+							and
+							not (
+								fk_pk_exists.FK_schema = fk_pk.FK_schema
+								and
+								fk_pk_exists.FK_table = fk_pk.FK_table
+							)
+			)
+```
